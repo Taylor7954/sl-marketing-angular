@@ -2,11 +2,16 @@ import { Component, signal } from '@angular/core';
 import { BUSINESS, SOCIAL_LINKS } from '../site-content';
 import { SocialIcon } from './social-icon';
 
-type FormStatus = 'idle' | 'sending' | 'sent' | 'error';
+type FormStatus = 'idle' | 'sending' | 'sent';
 
 /**
  * The site is hosted on GitHub Pages (no server), so the form posts to
  * FormSubmit, which emails each message to the business inbox.
+ *
+ * It first sends in the background (no page change). If that fails for any
+ * reason (ad blockers, browser security checks, form not yet activated), it
+ * falls back to a normal form submission, which goes to FormSubmit and then
+ * returns here with ?sent=1.
  */
 @Component({
   selector: 'app-contact-section',
@@ -44,7 +49,13 @@ type FormStatus = 'idle' | 'sending' | 'sent' | 'error';
           </div>
         </div>
 
-        <form class="card form" (submit)="send($event)" aria-labelledby="cf-title">
+        <form
+          class="card form"
+          method="POST"
+          [attr.action]="business.formAction"
+          (submit)="send($event)"
+          aria-labelledby="cf-title"
+        >
           <h3 id="cf-title" class="form__title">Send us a message</h3>
           @if (status() === 'sent') {
             <div class="form__done" role="status">
@@ -55,6 +66,10 @@ type FormStatus = 'idle' | 'sending' | 'sent' | 'error';
               </p>
             </div>
           } @else {
+            <input type="hidden" name="_subject" value="New website enquiry" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_next" value="" />
             <!-- Hidden from people; bots that fill it in are ignored. -->
             <input
               class="form__trap"
@@ -101,13 +116,6 @@ type FormStatus = 'idle' | 'sending' | 'sent' | 'error';
             <button class="btn btn--blue" type="submit" [disabled]="status() === 'sending'">
               {{ status() === 'sending' ? 'Sending…' : 'Send my request' }}
             </button>
-            @if (status() === 'error') {
-              <p class="form__note form__note--error" role="alert">
-                Sorry, your message didn't send. Please try again, or email us directly at
-                <a [href]="'mailto:' + business.email">{{ business.email }}</a
-                >.
-              </p>
-            }
           }
         </form>
       </div>
@@ -202,14 +210,6 @@ type FormStatus = 'idle' | 'sending' | 'sent' | 'error';
       border-color: var(--primary);
       box-shadow: 0 0 0 3px var(--primary-soft);
     }
-    .form__note {
-      margin: 0;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-    .form__note--error {
-      color: #b91c1c;
-    }
     .form__done p {
       margin: 0 0 0.5rem;
     }
@@ -238,34 +238,42 @@ export class ContactSection {
   protected readonly socialLinks = SOCIAL_LINKS;
   protected readonly status = signal<FormStatus>('idle');
 
+  constructor() {
+    // Returning from a normal (fallback) submission.
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('sent')) {
+      this.status.set('sent');
+      url.searchParams.delete('sent');
+      window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+    }
+  }
+
   protected async send(event: SubmitEvent): Promise<void> {
     event.preventDefault();
     if (this.status() === 'sending') return;
 
-    const data = new FormData(event.target as HTMLFormElement);
-    const field = (key: string) => String(data.get(key) ?? '').trim();
+    const form = event.target as HTMLFormElement;
+    const input = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
+    input('_subject').value = `New website enquiry from ${input('name').value.trim()}`;
+    input('_next').value = `${window.location.origin}${window.location.pathname}?sent=1#contact`;
 
     this.status.set('sending');
     try {
-      const response = await fetch(this.business.formEndpoint, {
+      // Plain form data (no custom headers) avoids the browser's extra
+      // cross-site permission check.
+      const response = await fetch(this.business.formAction.replace('.co/', '.co/ajax/'), {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          name: field('name'),
-          email: field('email'),
-          business: field('business') || '-',
-          interest: field('interest'),
-          message: field('message') || '-',
-          _subject: `New website enquiry from ${field('name')}`,
-          _template: 'table',
-          _honey: field('_honey'),
-        }),
+        headers: { Accept: 'application/json' },
+        body: new FormData(form),
       });
       const result = await response.json().catch(() => ({}));
-      const ok = response.ok && String(result.success) === 'true';
-      this.status.set(ok ? 'sent' : 'error');
+      if (response.ok && String(result.success) === 'true') {
+        this.status.set('sent');
+        return;
+      }
     } catch {
-      this.status.set('error');
+      // Fall through to a normal submission.
     }
+    form.submit();
   }
 }
