@@ -14,6 +14,9 @@ export const BUSINESS = {
   phone: '',
   location: 'Birmingham, Alabama',
   bookingUrl: 'https://calendly.com/lsmith-smith-lippincott-advertising/30min',
+  // The contact form sends messages through FormSubmit (formsubmit.co) to this address.
+  // The very first message triggers a one-time activation email that must be confirmed.
+  formEndpoint: 'https://formsubmit.co/ajax/lsmith@smith-lippincott-advertising.com',
 };
 
 export const SOCIAL_LINKS = [
