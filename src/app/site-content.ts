@@ -42,7 +42,7 @@ export const SERVICES: Service[] = [
       'Meta Business Manager and TikTok Ads setup',
       'Local, interest and lookalike audiences',
       'Campaign structure, placements and budgets',
-      'Ad creative guidance and copywriting',
+      'Conversion tracking with the Meta and TikTok pixels',
     ],
   },
   {
@@ -54,7 +54,7 @@ export const SERVICES: Service[] = [
       'Google Ads and Microsoft Advertising setup',
       'Keyword research and negative keywords',
       'Search, Performance Max and local campaigns',
-      'Ad copy, extensions and call ads',
+      'Ad copy, extensions and call tracking',
     ],
   },
   {
@@ -67,18 +67,6 @@ export const SERVICES: Service[] = [
       'Geo-targeting around Birmingham and beyond',
       'Retargeting past website visitors',
       'Frequency and brand-safety controls',
-    ],
-  },
-  {
-    icon: 'chart',
-    title: 'Tracking & reporting',
-    summary:
-      'Know which ads bring in leads and sales, so every dollar is spent on what actually works.',
-    points: [
-      'Conversion tracking and pixels on every platform',
-      'Google Analytics 4 setup',
-      'Call and form tracking',
-      'Plain-English performance reports',
     ],
   },
 ];

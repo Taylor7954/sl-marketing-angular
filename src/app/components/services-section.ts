@@ -7,15 +7,16 @@ import { SERVICES } from '../site-content';
     <section class="section" id="services">
       <div class="container">
         <div class="section__head">
-          <span class="eyebrow">Services</span>
-          <h2>Ads that are set up to work from day one.</h2>
+          <span class="eyebrow">Paid media services</span>
+          <h2>Paid ads, set up and managed to work from day one.</h2>
           <p class="lead">
-            Most ad accounts waste money because of rushed setup. We build yours properly:
-            the right structure, targeting and tracking, so you can grow with confidence.
+            Paid media is all we do. Most ad accounts waste money because of rushed setup, so we
+            build yours properly, with the right structure, targeting and conversion tracking, and
+            keep optimizing it so your budget goes further.
           </p>
         </div>
 
-        <div class="grid grid--2">
+        <div class="grid grid--3">
           @for (service of services; track service.title) {
             <article class="card service">
               <div class="service__icon" aria-hidden="true">
