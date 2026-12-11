@@ -46,7 +46,7 @@ import { PROCESS, REASONS } from '../site-content';
     .steps { list-style: none; padding: 0; margin: 0; }
     .step { position: relative; padding: 1.5rem; background: #fff; border-radius: var(--radius); border: 1px solid var(--line); }
     .step p, .reason p { color: var(--muted); margin: 0; }
-    .step__num { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 1rem; border-radius: 50%; background: var(--navy); color: var(--accent); font-weight: 800; }
+    .step__num { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 1rem; border-radius: 50%; background: var(--dark); color: var(--dark-accent); font-weight: 800; font-family: var(--font-heading); }
     .reason { padding-left: 1.1rem; border-left: 4px solid var(--accent); }
   `,
 })

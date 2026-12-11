@@ -31,7 +31,7 @@ import { FAQS } from '../site-content';
       min-height: 56px; padding: 1rem 1.25rem; font-weight: 700; cursor: pointer; list-style: none;
     }
     .faq__item summary::-webkit-details-marker { display: none; }
-    .faq__item summary::after { content: '+'; flex-shrink: 0; font-size: 1.5rem; line-height: 1; color: var(--blue); transition: transform 0.2s ease; }
+    .faq__item summary::after { content: '+'; flex-shrink: 0; font-size: 1.5rem; line-height: 1; color: var(--primary); transition: transform 0.2s ease; }
     .faq__item[open] summary::after { transform: rotate(45deg); }
     .faq__item p { padding: 0 1.25rem 1.25rem; margin: 0; color: var(--muted); }
   `,

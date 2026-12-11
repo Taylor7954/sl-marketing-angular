@@ -45,12 +45,12 @@ import { SERVICES } from '../site-content';
     </section>
   `,
   styles: `
-    .service__icon { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 1.1rem; border-radius: 14px; background: #dbeafe; }
-    .service__icon svg { width: 26px; height: 26px; fill: none; stroke: var(--blue-dark); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .service__icon { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 1.1rem; border-radius: var(--radius); background: var(--primary-soft); }
+    .service__icon svg { width: 26px; height: 26px; fill: none; stroke: var(--primary-strong); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .service__summary { color: var(--muted); }
     .service__points { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.45rem; font-size: 0.95rem; }
     .service__points li { display: flex; gap: 0.6rem; }
-    .service__points li::before { content: '✓'; color: var(--blue); font-weight: 800; }
+    .service__points li::before { content: '✓'; color: var(--primary); font-weight: 800; }
   `,
 })
 export class ServicesSection {

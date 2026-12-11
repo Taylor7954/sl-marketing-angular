@@ -71,12 +71,12 @@ import { BUSINESS } from '../site-content';
     </section>
   `,
   styles: `
-    .contact { background: var(--navy); color: #fff; }
+    .contact { background: var(--dark); color: var(--on-dark); }
     .contact__inner { display: grid; gap: 2.5rem; }
-    .eyebrow--light { color: var(--accent); }
-    .contact__lead { color: rgba(255, 255, 255, 0.8); font-size: 1.1rem; }
+    .eyebrow--light { color: var(--dark-accent); }
+    .contact__lead { color: var(--on-dark-muted); font-size: 1.1rem; }
     .contact__direct { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 0.5rem; }
-    .contact__direct a { color: #fff; font-weight: 700; word-break: break-word; }
+    .contact__direct a { color: var(--on-dark); font-weight: 700; word-break: break-word; }
 
     .form { color: var(--ink); display: grid; gap: 1rem; }
     .field { display: grid; gap: 0.35rem; }
@@ -87,7 +87,7 @@ import { BUSINESS } from '../site-content';
       color: var(--ink); background: #fff; border: 1px solid #cbd5e1; border-radius: 10px;
     }
     .field textarea { resize: vertical; }
-    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px #bfdbfe; }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
     .form__note { margin: 0; font-size: 0.9rem; color: var(--muted); }
 
     @media (min-width: 960px) {

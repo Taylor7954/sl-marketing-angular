@@ -18,8 +18,8 @@ import { BUSINESS } from '../site-content';
     </footer>
   `,
   styles: `
-    .footer { background: #07122a; color: rgba(255, 255, 255, 0.75); padding: 2.5rem 0; font-size: 0.9rem; }
-    .footer strong { color: #fff; }
+    .footer { background: var(--footer-bg); color: var(--on-dark-muted); padding: 2.5rem 0; font-size: 0.9rem; }
+    .footer strong { color: var(--on-dark); }
     .footer p { margin: 0.25rem 0 0; }
     .footer__inner { display: grid; gap: 1.25rem; }
     .footer__legal { font-size: 0.8rem; opacity: 0.7; }

@@ -32,15 +32,15 @@ import { BUSINESS } from '../site-content';
     </header>
   `,
   styles: `
-    .header { position: sticky; top: 0; z-index: 50; background: var(--navy); color: #fff; }
+    .header { position: sticky; top: 0; z-index: 50; background: var(--header-bg); color: var(--header-ink); }
     .header__bar { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); }
-    .brand { display: flex; align-items: center; gap: 0.6rem; color: #fff; text-decoration: none; font-weight: 800; }
-    .brand__mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--accent); color: var(--navy); font-size: 0.9rem; }
+    .brand { display: flex; align-items: center; gap: 0.6rem; color: var(--header-ink); text-decoration: none; font-weight: 800; }
+    .brand__mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--accent); color: var(--on-accent); font-size: 0.9rem; font-family: var(--font-heading); }
     .brand__name { font-size: 1.05rem; letter-spacing: -0.01em; }
 
     .menu-btn { display: grid; place-items: center; width: 48px; height: 48px; margin-right: -0.5rem; background: none; border: 0; cursor: pointer; }
     .menu-btn__bars, .menu-btn__bars::before, .menu-btn__bars::after {
-      display: block; width: 24px; height: 2px; background: #fff; border-radius: 2px; transition: transform 0.2s ease, background 0.2s ease;
+      display: block; width: 24px; height: 2px; background: var(--header-ink); border-radius: 2px; transition: transform 0.2s ease, background 0.2s ease;
     }
     .menu-btn__bars { position: relative; }
     .menu-btn__bars::before, .menu-btn__bars::after { content: ''; position: absolute; left: 0; }
@@ -54,11 +54,11 @@ import { BUSINESS } from '../site-content';
     .nav {
       position: absolute; top: var(--header-h); left: 0; right: 0;
       display: none; flex-direction: column; gap: 0.25rem;
-      padding: 0.75rem 1.25rem 1.5rem; background: var(--navy);
-      border-top: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 20px 30px rgba(0, 0, 0, 0.25);
+      padding: 0.75rem 1.25rem 1.5rem; background: var(--header-bg);
+      border-top: 1px solid var(--header-line); box-shadow: 0 20px 30px rgba(0, 0, 0, 0.25);
     }
     .header--open .nav { display: flex; }
-    .nav__link { display: block; padding: 0.85rem 0; color: #fff; text-decoration: none; font-weight: 600; font-size: 1.1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+    .nav__link { display: block; padding: 0.85rem 0; color: var(--header-ink); text-decoration: none; font-weight: 600; font-size: 1.1rem; border-bottom: 1px solid var(--header-line); }
     .nav__cta { margin-top: 1rem; }
 
     /* Desktop: nav sits inline in the bar. */
