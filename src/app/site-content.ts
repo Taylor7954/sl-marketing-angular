@@ -37,7 +37,7 @@ export const SERVICES: Service[] = [
     icon: 'social',
     title: 'Social ads: Facebook, Instagram & TikTok',
     summary:
-      'Reach local customers as they scroll, with audiences and creative designed to turn attention into calls, visits and sales.',
+      'Reach local customers as they scroll, with the right audiences, placements and budgets to turn attention into calls, visits and sales.',
     points: [
       'Meta Business Manager and TikTok Ads setup',
       'Local, interest and lookalike audiences',
@@ -87,7 +87,7 @@ export const PROCESS: Step[] = [
   },
   {
     title: 'Launch & optimize',
-    text: 'Your ads go live, and we fine-tune targeting, bids and creative based on real results.',
+    text: 'Your ads go live, and we fine-tune targeting, bids and budgets based on real results.',
   },
   {
     title: 'Report & grow',
