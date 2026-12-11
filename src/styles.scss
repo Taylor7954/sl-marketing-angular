@@ -1,1 +1,335 @@
-/* You can add global styles to this file, and also import other style files */
+/*
+ * Global design system. Mobile first: base rules target small screens,
+ * and min-width media queries add layout for larger ones.
+ */
+
+/*
+ * THEMES
+ * Every color and font on the site comes from these variables. The default
+ * (":root") is "Midnight". To switch the live site to another theme, add
+ * data-theme="fresh", "bold" or "classic" to the <html> tag in src/index.html.
+ */
+:root {
+  /* Brand colors */
+  --primary: #2563eb; /* links, icons, form button */
+  --primary-strong: #1d4ed8;
+  --primary-soft: #dbeafe; /* icon tiles, focus rings */
+  --accent: #f59e0b; /* main call-to-action buttons */
+  --accent-hover: #fbbf24;
+  --on-accent: #0b1b3a; /* text on accent buttons */
+
+  /* Dark bands (contact section, step numbers, footer) */
+  --dark: #0b1b3a;
+  --dark-accent: #f59e0b;
+  --on-dark: #ffffff;
+  --on-dark-muted: rgba(255, 255, 255, 0.78);
+  --footer-bg: #07122a;
+
+  /* Header and hero */
+  --header-bg: #0b1b3a;
+  --header-ink: #ffffff;
+  --header-line: rgba(255, 255, 255, 0.1);
+  --hero-bg: radial-gradient(120% 80% at 100% 0%, #1e3a8a 0%, #0b1b3a 55%);
+  --hero-ink: #ffffff;
+  --hero-muted: rgba(255, 255, 255, 0.82);
+  --hero-eyebrow: #f59e0b;
+  --hero-ghost: rgba(255, 255, 255, 0.5);
+
+  /* Neutrals */
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #e2e8f0;
+  --bg: #ffffff;
+  --bg-soft: #f5f7fb;
+
+  /* Type and shape */
+  --font-body: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: var(--font-body);
+  --heading-weight: 800;
+  --heading-tracking: -0.02em;
+  --radius: 14px;
+  --btn-radius: 999px;
+  --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --header-h: 64px;
+  --max: 1120px;
+}
+
+/* Fresh: light, friendly and approachable. Teal with a coral accent. */
+[data-theme='fresh'] {
+  --primary: #0f766e;
+  --primary-strong: #115e59;
+  --primary-soft: #ccfbf1;
+  --accent: #f97316;
+  --accent-hover: #fb923c;
+  --on-accent: #0f172a;
+  --dark: #134e4a;
+  --dark-accent: #5eead4;
+  --footer-bg: #0b302d;
+  --header-bg: #ffffff;
+  --header-ink: #0f172a;
+  --header-line: #e2e8f0;
+  --hero-bg: linear-gradient(160deg, #ecfdf5 0%, #f0fdfa 45%, #fff7ed 100%);
+  --hero-ink: #0f172a;
+  --hero-muted: #475569;
+  --hero-eyebrow: #0f766e;
+  --hero-ghost: #94a3b8;
+  --bg-soft: #f0fdfa;
+  --line: #d5ece8;
+  --radius: 20px;
+}
+
+/* Bold: high-contrast and creative. Black with violet and hot pink. */
+[data-theme='bold'] {
+  --primary: #7c3aed;
+  --primary-strong: #6d28d9;
+  --primary-soft: #ede9fe;
+  --accent: #ec4899;
+  --accent-hover: #f472b6;
+  --on-accent: #0a0a0a;
+  --dark: #0a0a0a;
+  --dark-accent: #f9a8d4;
+  --footer-bg: #000000;
+  --header-bg: #0a0a0a;
+  --hero-bg: radial-gradient(110% 70% at 100% 0%, #5b21b6 0%, #1e1033 40%, #0a0a0a 75%);
+  --hero-eyebrow: #f9a8d4;
+  --ink: #0a0a0a;
+  --muted: #52525b;
+  --bg-soft: #f4f4f5;
+  --line: #e4e4e7;
+  --heading-weight: 900;
+  --heading-tracking: -0.04em;
+  --radius: 6px;
+  --btn-radius: 6px;
+}
+
+/* Classic: established and trustworthy. Forest green, gold and serif headings. */
+[data-theme='classic'] {
+  --primary: #1f6f50;
+  --primary-strong: #175a41;
+  --primary-soft: #dcefe6;
+  --accent: #c9a227;
+  --accent-hover: #d9b443;
+  --on-accent: #14342b;
+  --dark: #14342b;
+  --dark-accent: #e3c463;
+  --footer-bg: #0d241d;
+  --header-bg: #14342b;
+  --header-line: rgba(255, 255, 255, 0.12);
+  --hero-bg: linear-gradient(180deg, #14342b 0%, #1b4436 100%);
+  --hero-eyebrow: #e3c463;
+  --ink: #1c2420;
+  --muted: #55605a;
+  --bg: #fffdf8;
+  --bg-soft: #f6f1e6;
+  --line: #e6dfcf;
+  --font-heading: Georgia, 'Times New Roman', serif;
+  --heading-weight: 700;
+  --heading-tracking: -0.01em;
+  --radius: 8px;
+  --btn-radius: 8px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  letter-spacing: var(--heading-tracking);
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight);
+  margin: 0 0 0.75rem;
+}
+
+h1 {
+  font-size: clamp(2.1rem, 8vw, 3.75rem);
+}
+
+h2 {
+  font-size: clamp(1.7rem, 5.5vw, 2.5rem);
+}
+
+h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: var(--primary);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.section {
+  padding: 4rem 0;
+}
+
+.section--soft {
+  background: var(--bg-soft);
+}
+
+.section__head {
+  max-width: 640px;
+  margin-bottom: 2.25rem;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+.lead {
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+/* Buttons: full width on phones, natural width from tablet up. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 52px;
+  padding: 0.85rem 1.5rem;
+  border: 2px solid transparent;
+  border-radius: var(--btn-radius);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn--primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn--ghost {
+  border-color: var(--hero-ghost);
+  color: var(--hero-ink);
+}
+
+.btn--ghost:hover {
+  background: color-mix(in srgb, var(--hero-ink) 10%, transparent);
+}
+
+.btn--blue {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn--blue:hover {
+  background: var(--primary-strong);
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .btn {
+    width: auto;
+  }
+
+  .grid--2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .section {
+    padding: 6rem 0;
+  }
+
+  .container {
+    padding: 0 2rem;
+  }
+
+  .grid--3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .grid--4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
