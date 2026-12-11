@@ -26,7 +26,8 @@ import { BUSINESS } from '../site-content';
           @for (link of links; track link.href) {
             <a class="nav__link" [href]="link.href" (click)="close()">{{ link.label }}</a>
           }
-          <a class="btn btn--primary nav__cta" href="#contact" (click)="close()">Free consultation</a>
+          <a class="nav__link" href="#contact" (click)="close()">Contact</a>
+          <a class="btn btn--primary nav__cta" [href]="business.bookingUrl" target="_blank" rel="noopener" (click)="close()">Book a call</a>
         </nav>
       </div>
     </header>

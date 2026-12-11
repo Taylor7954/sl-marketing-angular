@@ -7,14 +7,15 @@ import { BUSINESS } from '../site-content';
     <section class="hero" id="top">
       <div class="container hero__inner">
         <div class="hero__copy">
-          <span class="hero__eyebrow">Google Ads · Facebook & Instagram Ads</span>
+          <span class="hero__eyebrow">Birmingham, AL · Paid media for small businesses</span>
           <h1>More customers from every ad dollar.</h1>
           <p class="hero__lead">
-            {{ business.name }} sets up and manages Google and Facebook ad campaigns for
-            businesses that want real leads and sales, not just clicks.
+            {{ business.name }} is a small, local agency helping small businesses grow with
+            Facebook, Instagram, TikTok, Google, Bing and programmatic ads that bring in real
+            leads and sales, not just clicks.
           </p>
           <div class="hero__actions">
-            <a class="btn btn--primary" href="#contact">Book a free consultation</a>
+            <a class="btn btn--primary" [href]="business.bookingUrl" target="_blank" rel="noopener">Book a free 30-min consultation</a>
             <a class="btn btn--ghost" href="#services">See our services</a>
           </div>
           <ul class="hero__checks">
@@ -28,8 +29,8 @@ import { BUSINESS } from '../site-content';
         <div class="hero__visual" aria-hidden="true">
           <div class="mock">
             <div class="mock__row">
-              <span class="mock__pill mock__pill--g">Google Search</span>
-              <span class="mock__pill mock__pill--f">Facebook</span>
+              <span class="mock__pill mock__pill--g">Search</span>
+              <span class="mock__pill mock__pill--f">Social</span>
             </div>
             <div class="mock__label">Leads this month</div>
             <div class="mock__bars">

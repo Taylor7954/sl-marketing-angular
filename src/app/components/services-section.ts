@@ -15,7 +15,7 @@ import { SERVICES } from '../site-content';
           </p>
         </div>
 
-        <div class="grid grid--3">
+        <div class="grid grid--2">
           @for (service of services; track service.title) {
             <article class="card service">
               <div class="service__icon" aria-hidden="true">
@@ -25,6 +25,9 @@ import { SERVICES } from '../site-content';
                   }
                   @case ('social') {
                     <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5" /><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.9.8 3 2.6 3.5 5.2" /></svg>
+                  }
+                  @case ('display') {
+                    <svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2" /><path d="M8 21h8M12 17v4M10 8.5v5l4-2.5z" /></svg>
                   }
                   @default {
                     <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg>

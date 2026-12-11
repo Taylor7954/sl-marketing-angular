@@ -8,14 +8,22 @@
 export const BUSINESS = {
   name: 'Smith Lippincott Advertising',
   shortName: 'Smith Lippincott',
-  tagline: 'Google & Facebook ads, set up right.',
-  // TODO: replace with the inbox that should receive enquiries.
-  email: 'hello@smith-lippincott-advertising.com',
-  // TODO: add a phone number to show a "Call us" button, e.g. '(555) 123-4567'.
+  tagline: 'Paid media for Birmingham small businesses.',
+  email: 'lsmith@smith-lippincott-advertising.com',
+  // Optional: add a phone number to show it in the contact section, e.g. '(205) 555-0123'.
   phone: '',
-  // TODO: add the area you serve, e.g. 'Serving businesses across Ohio'.
-  serviceArea: '',
+  location: 'Birmingham, Alabama',
+  bookingUrl: 'https://calendly.com/lsmith-smith-lippincott-advertising/30min',
 };
+
+export const SOCIAL_LINKS = [
+  { label: 'Facebook', icon: 'facebook', url: 'https://www.facebook.com/share/1DoHx464vi/' },
+  {
+    label: 'Instagram',
+    icon: 'instagram',
+    url: 'https://www.instagram.com/smithlippincottadvertising',
+  },
+];
 
 export interface Service {
   icon: string;
@@ -26,27 +34,39 @@ export interface Service {
 
 export const SERVICES: Service[] = [
   {
-    icon: 'search',
-    title: 'Google Ads setup',
+    icon: 'social',
+    title: 'Social ads: Facebook, Instagram & TikTok',
     summary:
-      'Show up at the exact moment people search for what you sell, with campaigns built around your budget and goals.',
+      'Reach local customers as they scroll, with audiences and creative designed to turn attention into calls, visits and sales.',
     points: [
-      'Account and billing setup',
-      'Keyword research and match types',
-      'Search, Performance Max and local campaigns',
-      'Ad copy, extensions and negative keywords',
+      'Meta Business Manager and TikTok Ads setup',
+      'Local, interest and lookalike audiences',
+      'Campaign structure, placements and budgets',
+      'Ad creative guidance and copywriting',
     ],
   },
   {
-    icon: 'social',
-    title: 'Facebook & Instagram ads',
+    icon: 'search',
+    title: 'Search ads: Google & Bing',
     summary:
-      'Reach the right people as they scroll, with audiences and creative designed to turn attention into customers.',
+      'Show up at the exact moment people search for what you sell, on Google and on Microsoft Bing.',
     points: [
-      'Business Manager and ad account setup',
-      'Audience targeting and lookalikes',
-      'Campaign structure and placements',
-      'Ad creative guidance and copywriting',
+      'Google Ads and Microsoft Advertising setup',
+      'Keyword research and negative keywords',
+      'Search, Performance Max and local campaigns',
+      'Ad copy, extensions and call ads',
+    ],
+  },
+  {
+    icon: 'display',
+    title: 'Programmatic advertising',
+    summary:
+      'Put your brand in front of the right people across websites, apps, streaming TV and audio, targeted by location and audience.',
+    points: [
+      'Display, video and connected TV campaigns',
+      'Geo-targeting around Birmingham and beyond',
+      'Retargeting past website visitors',
+      'Frequency and brand-safety controls',
     ],
   },
   {
@@ -55,7 +75,7 @@ export const SERVICES: Service[] = [
     summary:
       'Know which ads bring in leads and sales, so every dollar is spent on what actually works.',
     points: [
-      'Conversion tracking and the Meta Pixel',
+      'Conversion tracking and pixels on every platform',
       'Google Analytics 4 setup',
       'Call and form tracking',
       'Plain-English performance reports',
@@ -70,7 +90,7 @@ export interface Step {
 
 export const PROCESS: Step[] = [
   {
-    title: 'Free consultation',
+    title: 'Free 30-minute call',
     text: 'We learn about your business, your customers and what a win looks like for you.',
   },
   {
@@ -106,8 +126,8 @@ export const REASONS: Reason[] = [
     text: 'Tracking comes first, so you can see exactly what your ad spend is returning.',
   },
   {
-    title: 'Right-sized for you',
-    text: 'Campaigns that fit small and growing businesses, not just big-budget brands.',
+    title: 'Small, local and hands-on',
+    text: 'We are a small Birmingham agency built for small businesses. You work directly with us, not a rotating account rep.',
   },
 ];
 
@@ -118,14 +138,14 @@ export interface Faq {
 
 export const FAQS: Faq[] = [
   {
-    question: 'Should I advertise on Google or Facebook?',
+    question: 'Which platform should I advertise on?',
     answer:
-      'It depends on your customers. Google is great when people already search for what you offer; Facebook and Instagram are great for building demand and reaching people by interest and location. We will recommend the right mix in your free consultation.',
+      'It depends on your customers. Google and Bing are great when people already search for what you offer. Facebook, Instagram and TikTok are great for building demand and reaching people by interest and location. Programmatic ads build awareness across websites, apps and streaming. We will recommend the right mix in your free consultation.',
   },
   {
     question: 'How much should I spend on ads?',
     answer:
-      'There is no one-size-fits-all number. We look at your goals, your market and what a customer is worth to you, and recommend a starting budget you are comfortable with. Your ad spend is paid directly to Google or Meta.',
+      'There is no one-size-fits-all number. We look at your goals, your market and what a customer is worth to you, and recommend a starting budget you are comfortable with. Your ad spend is paid directly to the ad platforms.',
   },
   {
     question: 'How quickly will I see results?',

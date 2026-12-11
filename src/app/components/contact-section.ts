@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
-import { BUSINESS } from '../site-content';
+import { BUSINESS, SOCIAL_LINKS } from '../site-content';
+import { SocialIcon } from './social-icon';
 
 /**
  * The site is hosted on GitHub Pages (no server), so the form opens the
@@ -8,16 +9,18 @@ import { BUSINESS } from '../site-content';
  */
 @Component({
   selector: 'app-contact-section',
+  imports: [SocialIcon],
   template: `
     <section class="section contact" id="contact">
       <div class="container contact__inner">
         <div class="contact__intro">
           <span class="eyebrow eyebrow--light">Get started</span>
-          <h2>Book your free consultation.</h2>
+          <h2>Book your free 30-minute consultation.</h2>
           <p class="contact__lead">
-            Tell us a little about your business and we will be in touch to talk through
-            your goals and the best place to advertise. No obligation.
+            Pick a time that suits you and we will talk through your goals and the best places
+            to advertise. No obligation. Prefer to write? Send us a message instead.
           </p>
+          <a class="btn btn--primary" [href]="business.bookingUrl" target="_blank" rel="noopener">Pick a time on Calendly</a>
           <ul class="contact__direct">
             <li>
               <a [href]="'mailto:' + business.email">{{ business.email }}</a>
@@ -27,13 +30,19 @@ import { BUSINESS } from '../site-content';
                 <a [href]="'tel:' + business.phone">{{ business.phone }}</a>
               </li>
             }
-            @if (business.serviceArea) {
-              <li>{{ business.serviceArea }}</li>
-            }
+            <li>{{ business.location }}</li>
           </ul>
+          <div class="contact__social">
+            @for (link of socialLinks; track link.url) {
+              <a [href]="link.url" target="_blank" rel="noopener" [attr.aria-label]="link.label">
+                <app-social-icon [name]="link.icon" />
+              </a>
+            }
+          </div>
         </div>
 
-        <form class="card form" (submit)="send($event)">
+        <form class="card form" (submit)="send($event)" aria-labelledby="cf-title">
+          <h3 id="cf-title" class="form__title">Send us a message</h3>
           <div class="field">
             <label for="cf-name">Your name</label>
             <input id="cf-name" name="name" autocomplete="name" required />
@@ -49,10 +58,12 @@ import { BUSINESS } from '../site-content';
           <div class="field">
             <label for="cf-interest">I'm interested in</label>
             <select id="cf-interest" name="interest">
-              <option>Google Ads</option>
-              <option>Facebook & Instagram ads</option>
-              <option>Both</option>
               <option>Not sure yet</option>
+              <option>Facebook & Instagram ads</option>
+              <option>TikTok ads</option>
+              <option>Google & Bing search ads</option>
+              <option>Programmatic ads</option>
+              <option>A mix of these</option>
             </select>
           </div>
           <div class="field">
@@ -76,6 +87,11 @@ import { BUSINESS } from '../site-content';
     .eyebrow--light { color: var(--dark-accent); }
     .contact__lead { color: var(--on-dark-muted); font-size: 1.1rem; }
     .contact__direct { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 0.5rem; }
+    .contact__intro .btn { margin-top: 0.5rem; }
+    .contact__social { display: flex; gap: 0.75rem; margin-top: 1.25rem; }
+    .contact__social a { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; color: var(--on-dark); border: 1px solid color-mix(in srgb, var(--on-dark) 30%, transparent); }
+    .contact__social a:hover { background: color-mix(in srgb, var(--on-dark) 12%, transparent); }
+    .form__title { margin: 0; }
     .contact__direct a { color: var(--on-dark); font-weight: 700; word-break: break-word; }
 
     .form { color: var(--ink); display: grid; gap: 1rem; }
@@ -97,6 +113,7 @@ import { BUSINESS } from '../site-content';
 })
 export class ContactSection {
   protected readonly business = BUSINESS;
+  protected readonly socialLinks = SOCIAL_LINKS;
   protected readonly sent = signal(false);
 
   protected send(event: SubmitEvent): void {

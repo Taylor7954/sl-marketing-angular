@@ -23,6 +23,14 @@ describe('App', () => {
     }
   });
 
+  it('should link the booking buttons to Calendly', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    const links = el.querySelectorAll('a[href^="https://calendly.com/"]');
+    expect(links.length).toBeGreaterThanOrEqual(3);
+  });
+
   it('should toggle the mobile menu', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
